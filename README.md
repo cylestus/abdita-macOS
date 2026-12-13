@@ -1,55 +1,22 @@
-# iPhone Storage Inspector
+# Abdita
 
-A native macOS desktop app for viewing an iPhone or iPad's available, used, and total storage through `pymobiledevice3` and `pywebview`.
+A macOS desktop utility to inspect iPhone storage over USB, break down System Data, browse device files, and clear app caches.
 
-## Requirements
+## Features
+- **Storage Breakdown:** Separates App Binaries, App Documents & Caches, Photos, Media & Downloads, APFS Purgeable Space, and System Data.
+- **Installed Apps Inspector:** Sort installed apps by cache size and clear accessible app containers or view step-by-step offload instructions.
+- **AFC File Browser & Crash Logs:** Browse `/DCIM`, `/Downloads`, and `/Recordings`, open or export files directly to your Mac, and delete diagnostic crash logs.
+- **Deep System Data Analysis:** Inspect unencrypted Finder backups or iOS `sysdiagnose` archives to locate hidden caches and support folders.
 
-- macOS 12 or newer
-- Python 3.10 or newer
-- A USB-connected iPhone/iPad, or a device reachable through usbmuxd
-- Finder's "Trust" prompt accepted on the Mac
+## Installation (macOS)
+1. Download `Abdita-macOS.zip` from the [Releases](../../releases) page and unzip it.
+2. Move `Abdita.app` to your **Applications** folder.
+3. Because the app is unsigned, **Right-click** (or Control-click) `Abdita.app` and choose **Open** on first launch.
+4. Connect your iPhone via USB, unlock it, and tap **Trust** if prompted.
 
-## Run from source
-
+## Build from Source
 ```bash
-cd /Users/parth/iphone-storage-mac
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 main.py
-```
-
-Unlock the device before launching the inspector. If macOS asks the device to trust this computer, unlock the iPhone/iPad and tap **Trust**. For devices that have not been paired before, accept the on-device pairing dialog.
-
-## Build a macOS app
-
-```bash
-chmod +x build_mac.sh
 ./build_mac.sh
 ```
-
-The app bundle will be created at:
-
-```text
-dist/iPhone Storage Inspector.app
-```
-
-Open it with Finder or run:
-
-```bash
-open "dist/iPhone Storage Inspector.app"
-```
-
-## Privacy
-
-The app reads storage and basic device metadata only. It does not copy, modify, upload, or delete user files. Device communication remains local to the Mac.
-
-## Inspectors
-
-- Storage breakdown for app binaries, app data/caches, photos, media, purgeable space, and system data
-- Searchable and sortable installed-user-app size table with Heavy Cache indicators
-- AFC folder, largest-file, and crash-log inspection
-- Deep local inspection of unencrypted Finder backups and sysdiagnose archives
-- Clickable AFC folder browsing with Finder export and confirmed permanent deletion
-- Auto-detected latest unencrypted Finder backup
-- Confirmed crash-log, folder, and accessible app-cache cleanup
