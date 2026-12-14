@@ -1,0 +1,40 @@
+name: Build macOS Releases
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            arch_name: AppleSilicon
+          - os: macos-15-intel
+            arch_name: Intel
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build Abdita.app
+        run: |
+          chmod +x build_mac.sh
+          ./build_mac.sh
+          ditto -c -k --keepParent "dist/Abdita.app" "Abdita-macOS-${{ matrix.arch_name }}.zip"
+
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Abdita-macOS-${{ matrix.arch_name }}.zip
