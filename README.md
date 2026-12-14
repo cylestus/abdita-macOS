@@ -1,6 +1,7 @@
 # Abdita
 
 A macOS desktop utility to inspect iPhone storage over USB, break down System Data, browse device files, and clear app caches.
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/fa4cf59d-47ef-42e7-929c-34958e689c67" />
 
 ## Features
 - **Storage Breakdown:** Separates App Binaries, App Documents & Caches, Photos, Media & Downloads, APFS Purgeable Space, and System Data.
